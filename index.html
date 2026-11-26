@@ -3,31 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#F7F7FB" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="린매스업" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='115' fill='%230f172a'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='280'>💪</text></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='115' fill='%23111111'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='280'>💪</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <title>린매스업 메이트 - 오프라인 모션 내장 모바일 앱</title>
   <style>
+    /* Madia design tokens: Pretendard · 140% · -2.5% · achromatic + 1 point color · radius 8/12/16 · 8px rhythm */
     :root {
-      --bg-outer: #05080f;
-      --bg: #0b1120;
-      --card: #151f32;
-      --card-2: #1e293b;
-      --border: #283548;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-active: #2563eb;
-      --accent: #10b981;
-      --accent-active: #059669;
-      --carb: #38bdf8;
-      --protein: #10b981;
-      --fat: #f59e0b;
-      --danger: #ef4444;
+      --bg-outer: #EDEDF2;
+      --bg: #F7F7FB;
+      --card: #FFFFFF;
+      --card-2: #F2F2F7;
+      --border: #E5E5EC;
+      --line: #C7C7D0;
+      --text: #111111;
+      --text-sub: #505050;
+      --text-muted: #767676;
+      --text-off: #999999;
+      --primary: #075EFF;
+      --primary-active: #0049D1;
+      --primary-soft: rgba(7, 94, 255, 0.08);
+      --accent: #111111;
+      --accent-active: #000000;
+      --success: #0C8800;
+      --success-soft: rgba(12, 136, 0, 0.08);
+      --carb: #075EFF;
+      --protein: #0C8800;
+      --fat: #E07B00;
+      --danger: #ED1C24;
+      --danger-soft: rgba(237, 28, 36, 0.06);
+      --r-sm: 8px;
+      --r-md: 12px;
       --radius: 16px;
+      --shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -36,15 +48,26 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
     }
 
     body {
       background-color: var(--bg-outer);
       color: var(--text);
-      line-height: 1.45;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -0.025em;
       overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
     }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: inherit;
+    }
+
+    b, strong { font-weight: 600; }
 
     .app-shell {
       max-width: 480px;
@@ -52,52 +75,41 @@
       margin: 0 auto;
       background-color: var(--bg);
       position: relative;
-      padding-bottom: calc(84px + var(--safe-bottom));
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
-      border-left: 1px solid rgba(255, 255, 255, 0.05);
-      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: calc(88px + var(--safe-bottom));
     }
 
-    @media (max-width: 480px) {
-      .app-shell {
-        border: none;
-        box-shadow: none;
-      }
-    }
-
-    /* Sticky Top Header */
+    /* Sticky Top Header — background-integrated, no divider line */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 17, 32, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px 10px;
+      background: rgba(247, 247, 251, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 12px 16px;
     }
 
     .top-row-1 {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      min-height: 40px;
     }
 
     .app-logo {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: -0.3px;
+      font-weight: 600;
+      font-size: 18px;
     }
 
     .logo-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      width: 32px;
+      height: 32px;
+      border-radius: var(--r-sm);
+      background: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -110,19 +122,19 @@
       align-items: center;
       justify-content: space-between;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px 6px;
+      border-radius: var(--r-md);
+      padding: 4px;
+      min-height: 48px;
     }
 
     .date-nav-btn {
       background: transparent;
       border: none;
-      color: var(--text);
-      width: 36px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 0.95rem;
+      color: var(--text-sub);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-sm);
+      font-size: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -136,36 +148,38 @@
     .date-center {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .date-center input[type="date"] {
       background: transparent;
       border: none;
       color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 600;
       outline: none;
       text-align: center;
     }
 
     .date-center input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(1);
-      opacity: 0.7;
+      opacity: 0.5;
     }
 
-    /* Sticky Rest Timer Bar */
+    /* Sticky Rest Timer Bar — the single dark anchor on screen */
     .timer-banner {
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.22), rgba(16, 185, 129, 0.22));
-      border-top: 1px solid rgba(59, 130, 246, 0.35);
+      background: var(--text);
+      color: #FFFFFF;
       margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 12px;
+      padding: 8px 8px 8px 16px;
+      border-radius: var(--r-md);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      min-height: 52px;
     }
+
+    .timer-banner .timer-label { color: #BBBBBB; font-size: 13px; }
 
     .timer-left {
       display: flex;
@@ -174,11 +188,11 @@
     }
 
     .timer-time {
-      font-size: 1.25rem;
-      font-weight: 800;
+      font-size: 20px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
-      color: #60a5fa;
-      min-width: 58px;
+      color: #FFFFFF;
+      min-width: 60px;
     }
 
     .timer-btns {
@@ -187,23 +201,26 @@
     }
 
     .t-chip {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 5px 8px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #FFFFFF;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
     }
 
     .t-chip:active {
-      background: var(--primary);
+      background: rgba(255, 255, 255, 0.28);
     }
 
-    /* Main Content Padding */
+    .t-chip.t-stop { color: #FF8A8F; }
+
+    /* Main Content */
     .main-view {
-      padding: 14px;
+      padding: 8px 16px 16px;
     }
 
     .tab-pane {
@@ -220,56 +237,57 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards */
+    /* Cards — white on #F7F7FB, separated by luminance + soft shadow (no stroke) */
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 20px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
     }
 
     .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
       gap: 8px;
     }
 
     .card-title {
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 600;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .badge {
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-      background: rgba(59, 130, 246, 0.2);
-      color: #93c5fd;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
     }
 
     .badge-green {
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
+      background: var(--success-soft);
+      color: var(--success);
     }
 
     /* User Custom Fit Banner */
     .fit-banner {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.14));
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 14px;
-      padding: 11px 14px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
       margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
     }
 
     /* Weekly Stamp Strip */
@@ -281,37 +299,37 @@
 
     .day-pill {
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--r-md);
       padding: 8px 2px;
       text-align: center;
       cursor: pointer;
       user-select: none;
     }
 
-    .day-pill.selected {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 1px var(--primary);
+    .day-pill.done {
+      background: var(--success-soft);
     }
 
-    .day-pill.done {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: var(--accent);
+    .day-pill.selected {
+      background: var(--text);
+      color: #FFFFFF;
     }
 
     .day-pill .d-label {
-      font-size: 0.7rem;
+      font-size: 12px;
       color: var(--text-muted);
     }
 
+    .day-pill.selected .d-label { color: #BBBBBB; }
+
     .day-pill .d-num {
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 600;
       margin: 2px 0;
     }
 
     .day-pill .d-dot {
-      font-size: 0.85rem;
+      font-size: 12px;
     }
 
     /* Horizontal Scrollable Pills */
@@ -327,12 +345,12 @@
       display: none;
     }
 
-    /* Mobile Exercise Card & Stepper Sets */
+    /* Exercise Card & Stepper Sets */
     .ex-card {
       background: var(--card);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      box-shadow: var(--shadow);
+      padding: 20px;
       margin-bottom: 12px;
     }
 
@@ -340,15 +358,15 @@
       display: flex;
       gap: 12px;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 16px;
     }
 
     .ex-thumb-wrap {
-      width: 68px;
-      height: 68px;
-      border-radius: 12px;
-      background: #ffffff;
-      border: 2px solid rgba(59, 130, 246, 0.45);
+      width: 72px;
+      height: 72px;
+      border-radius: var(--r-md);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
       overflow: hidden;
       flex-shrink: 0;
       display: flex;
@@ -369,12 +387,12 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(15, 23, 42, 0.82);
-      color: #93c5fd;
-      font-size: 0.6rem;
-      font-weight: 800;
+      background: rgba(17, 17, 17, 0.72);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 500;
       text-align: center;
-      padding: 1px 0;
+      padding: 2px 0;
     }
 
     .ex-info-col {
@@ -385,26 +403,26 @@
     .ex-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 6px;
-      margin-bottom: 5px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .ex-name {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.3;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
     }
 
     .how-to-btn {
-      background: rgba(59, 130, 246, 0.18);
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      color: #93c5fd;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 0.74rem;
-      font-weight: 700;
+      background: var(--primary-soft);
+      border: none;
+      color: var(--primary);
+      padding: 6px 10px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
@@ -414,65 +432,63 @@
 
     .how-to-btn:active {
       background: var(--primary);
-      color: #fff;
+      color: #FFFFFF;
     }
 
     .ex-tip {
-      font-size: 0.76rem;
-      color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.65);
-      padding: 6px 9px;
-      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-sub);
+      background: var(--bg);
+      padding: 8px 12px;
+      border-radius: var(--r-sm);
     }
 
     .set-item {
       display: grid;
-      grid-template-columns: 46px 1fr 1fr 56px;
+      grid-template-columns: 44px 1fr 1fr 52px;
       gap: 6px;
       align-items: center;
       background: var(--bg);
-      border: 1px solid var(--border);
       padding: 8px;
-      border-radius: 12px;
+      border-radius: var(--r-md);
       margin-bottom: 8px;
-      transition: all 0.15s;
+      transition: background 0.15s;
     }
 
     .set-item.completed {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.5);
+      background: var(--success-soft);
     }
 
     .set-num {
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
       text-align: center;
       line-height: 1.2;
     }
 
     .set-tag {
       display: block;
-      font-size: 0.62rem;
-      font-weight: 700;
-      padding: 1px 4px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 4px;
       border-radius: 4px;
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     .tag-warm {
-      background: rgba(56, 189, 248, 0.18);
-      color: #7dd3fc;
+      background: var(--card-2);
+      color: var(--text-muted);
     }
 
     .tag-work {
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
+      background: var(--primary-soft);
+      color: var(--primary);
     }
 
     .tag-top {
-      background: rgba(245, 158, 11, 0.22);
-      color: #fcd34d;
+      background: var(--text);
+      color: #FFFFFF;
     }
 
     .stepper {
@@ -481,54 +497,55 @@
       justify-content: space-between;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: var(--r-sm);
       padding: 2px;
     }
 
     .step-btn {
-      width: 26px;
-      height: 32px;
+      width: 28px;
+      height: 36px;
       background: transparent;
       border: none;
-      color: var(--text-muted);
-      font-size: 1rem;
-      font-weight: 700;
+      color: var(--text-sub);
+      font-size: 16px;
+      font-weight: 500;
       cursor: pointer;
       border-radius: 6px;
     }
 
     .step-btn:active {
       background: var(--card-2);
-      color: #fff;
+      color: var(--text);
     }
 
     .step-val {
       width: 44px;
+      min-width: 0;
       background: transparent;
       border: none;
       color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 600;
       text-align: center;
       outline: none;
     }
 
     .step-unit {
-      font-size: 0.68rem;
+      font-size: 11px;
       color: var(--text-muted);
       display: block;
       text-align: center;
-      margin-top: -2px;
+      margin-top: 2px;
     }
 
     .check-btn {
-      height: 38px;
-      border-radius: 10px;
+      height: 44px;
+      border-radius: var(--r-sm);
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--text-muted);
-      font-weight: 800;
-      font-size: 0.8rem;
+      color: var(--text-off);
+      font-weight: 600;
+      font-size: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -547,55 +564,73 @@
     }
 
     .check-btn.done {
-      background: linear-gradient(135deg, #10b981, #059669);
-      border-color: #10b981;
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
       animation: popCheck 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* Buttons */
+    /* Buttons — padding-based hug, 44px+ touch height */
     .btn {
       background: var(--primary);
-      color: #fff;
+      color: #FFFFFF;
       border: none;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      min-height: 48px;
+      padding: 12px 16px;
+      border-radius: var(--r-md);
+      font-size: 15px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .btn:active {
       transform: scale(0.98);
+      background: var(--primary-active);
     }
 
     .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      border-radius: 8px;
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: var(--r-sm);
     }
 
     .btn-ghost {
-      background: var(--bg);
+      background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
+    }
+
+    .btn-ghost:active {
+      background: var(--card-2);
     }
 
     .btn-accent {
       background: var(--accent);
     }
 
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.3);
+    .btn-accent:active {
+      background: var(--accent-active);
     }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: none;
+    }
+
+    .btn-danger:active {
+      background: rgba(237, 28, 36, 0.14);
+    }
+
+    .btn:disabled { opacity: 0.4; }
 
     /* Diet Gauges */
     .kcal-hero {
@@ -603,55 +638,56 @@
       justify-content: space-between;
       align-items: center;
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      border-radius: var(--r-md);
+      padding: 16px;
+      margin-bottom: 12px;
     }
 
     .kcal-big {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #fff;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
     }
 
     .macro-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .macro-box {
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
+      border-radius: var(--r-md);
+      padding: 12px;
+      min-width: 0;
     }
 
     .macro-box .m-head {
       display: flex;
       justify-content: space-between;
-      font-size: 0.75rem;
+      font-size: 13px;
+      color: var(--text-muted);
       margin-bottom: 4px;
     }
 
     .macro-box .m-val {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 6px;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
     }
 
     .bar-bg {
-      height: 7px;
-      background: var(--card);
-      border-radius: 999px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 9999px;
       overflow: hidden;
     }
 
     .bar-fill {
       height: 100%;
-      border-radius: 999px;
+      border-radius: 9999px;
       transition: width 0.25s ease;
     }
 
@@ -665,29 +701,31 @@
 
     .food-btn {
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--r-md);
+      padding: 12px;
       text-align: left;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      color: var(--text);
     }
 
     .food-btn:active {
       border-color: var(--primary);
-      background: rgba(59, 130, 246, 0.15);
+      background: var(--primary-soft);
     }
 
     .food-btn .f-name {
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--text);
     }
 
     .food-btn .f-meta {
-      font-size: 0.72rem;
+      font-size: 12px;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -697,30 +735,29 @@
       display: grid;
       grid-template-columns: repeat(8, 1fr);
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .water-cup {
       height: 44px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
       background: var(--bg);
+      color: var(--text-off);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.68rem;
+      font-size: 12px;
       cursor: pointer;
     }
 
     .water-cup.on {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: var(--carb);
-      color: #7dd3fc;
-      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
     }
 
-    /* Bottom Navigation Bar */
+    /* Bottom Navigation — glass bar, upward shadow instead of a stroke */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -728,54 +765,63 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 20px rgba(17, 17, 17, 0.05);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px calc(6px + var(--safe-bottom));
+      padding: 4px 4px calc(4px + var(--safe-bottom));
       z-index: 100;
     }
 
     .nav-item {
       background: transparent;
       border: none;
-      color: var(--text-muted);
+      color: var(--text-off);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
+      min-height: 56px;
       padding: 6px 0;
       cursor: pointer;
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 500;
     }
 
     .nav-item .nav-ico {
-      font-size: 1.25rem;
+      font-size: 22px;
       line-height: 1;
+      filter: grayscale(1);
+      opacity: 0.45;
+      transition: opacity 0.2s ease, filter 0.2s ease;
     }
 
     .nav-item.active {
-      color: #60a5fa;
-      font-weight: 800;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .nav-item.active .nav-ico {
+      filter: none;
+      opacity: 1;
     }
 
     /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: calc(85px + var(--safe-bottom));
+      bottom: calc(88px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(16, 185, 129, 0.95);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      background: var(--text);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.16);
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
@@ -788,13 +834,11 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Native iOS / Toss Swipeable Bottom Sheet */
+    /* Swipeable Bottom Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.4);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -811,15 +855,14 @@
     }
 
     .modal-box {
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 28px 28px 0 0;
+      background: var(--card);
+      border-radius: var(--radius) var(--radius) 0 0;
       max-width: 480px;
       width: 100%;
-      padding: 10px 18px calc(24px + var(--safe-bottom));
+      padding: 8px 20px calc(24px + var(--safe-bottom));
       max-height: 88vh;
       overflow-y: auto;
-      box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08);
       transform: translateY(100%);
       transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1);
     }
@@ -829,27 +872,26 @@
     }
 
     .sheet-handle-area {
-      padding: 6px 0 12px;
+      padding: 8px 0 16px;
       cursor: grab;
       touch-action: none;
     }
 
     .sheet-handle {
-      width: 44px;
-      height: 5px;
-      background: rgba(148, 163, 184, 0.45);
-      border-radius: 999px;
+      width: 40px;
+      height: 4px;
+      background: var(--line);
+      border-radius: 9999px;
       margin: 0 auto;
     }
 
-    /* Segmented View Switcher (List vs Focus Mode) */
+    /* Segmented View Switcher */
     .seg-control {
       display: flex;
-      background: var(--bg);
+      background: var(--card-2);
       padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-top: 10px;
+      border-radius: var(--r-md);
+      margin-top: 16px;
     }
 
     .seg-btn {
@@ -857,22 +899,24 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
+      min-height: 40px;
       padding: 8px 10px;
-      border-radius: 9px;
-      font-size: 0.78rem;
-      font-weight: 800;
+      border-radius: var(--r-sm);
+      font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
       transition: all 0.2s cubic-bezier(0.32, 0.72, 0, 1);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .seg-btn.active {
-      background: linear-gradient(135deg, var(--primary), #2563eb);
-      color: #fff;
-      box-shadow: 0 3px 10px rgba(59, 130, 246, 0.35);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(17, 17, 17, 0.08);
     }
 
     /* Focused Workout Player Mode */
@@ -880,72 +924,74 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+      gap: 8px;
     }
 
     .focus-dots {
       display: flex;
       gap: 6px;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .focus-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: #334155;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--border);
       transition: all 0.25s ease;
       cursor: pointer;
     }
 
-    .focus-dot.active {
-      width: 24px;
-      background: var(--primary);
+    .focus-dot.done {
+      background: var(--success);
     }
 
-    .focus-dot.done {
-      background: var(--accent);
+    .focus-dot.active {
+      width: 24px;
+      background: var(--text);
     }
 
     .focus-gif-hero {
-      background: #ffffff;
-      border: 2px solid var(--primary);
-      border-radius: 18px;
-      padding: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
       position: relative;
       cursor: pointer;
     }
 
     .focus-gif-hero img {
-      width: 185px;
-      height: 185px;
+      width: 200px;
+      height: 200px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
     }
 
-    /* Apple Fitness / Toss Style SVG Circular Activity Rings */
+    /* SVG Circular Activity Rings */
     .ring-hero-wrap {
       display: flex;
       align-items: center;
       gap: 16px;
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
+      border-radius: var(--r-md);
+      padding: 16px;
       margin-bottom: 12px;
     }
 
     .ring-svg-box {
       position: relative;
-      width: 108px;
-      height: 108px;
+      width: 104px;
+      height: 104px;
       flex-shrink: 0;
     }
 
@@ -957,7 +1003,7 @@
 
     .ring-track {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.08);
+      stroke: var(--border);
     }
 
     .ring-progress {
@@ -965,6 +1011,9 @@
       stroke-linecap: round;
       transition: stroke-dashoffset 0.65s cubic-bezier(0.32, 0.72, 0, 1);
     }
+
+    #kcalRingCircle { stroke: var(--primary); }
+    #protRingCircle { stroke: var(--protein); }
 
     .ring-center-label {
       position: absolute;
@@ -992,11 +1041,11 @@
 
     /* Offline GIF Stage in Modal */
     .gif-stage-wrap {
-      background: #ffffff;
-      border: 2px solid var(--primary);
-      border-radius: 16px;
-      padding: 10px;
-      margin-bottom: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 16px;
       text-align: center;
       position: relative;
     }
@@ -1013,51 +1062,55 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: #0f172a;
-      color: #6ee7b7;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-top: 6px;
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      margin-top: 8px;
     }
 
     .variant-tabs {
       display: flex;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .var-tab {
       flex: 1;
-      background: var(--bg);
+      background: var(--card);
       border: 1px solid var(--border);
-      color: var(--text-muted);
+      color: var(--text-sub);
+      min-height: 40px;
       padding: 8px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      border-radius: var(--r-sm);
+      font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
     }
 
     .var-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
+      background: var(--text);
+      border-color: var(--text);
+      color: #FFFFFF;
+      font-weight: 600;
     }
 
     .guide-step-box {
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 0.84rem;
+      border-radius: var(--r-md);
+      padding: 16px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--text-sub);
     }
 
     .guide-step-box h4 {
-      font-size: 0.85rem;
-      margin-bottom: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -1065,10 +1118,10 @@
 
     .guide-step-box ul, .guide-step-box ol {
       padding-left: 18px;
-      color: #cbd5e1;
+      color: var(--text-sub);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .dict-item {
@@ -1076,36 +1129,46 @@
       justify-content: space-between;
       align-items: center;
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: var(--r-md);
+      padding: 12px;
       margin-bottom: 8px;
       cursor: pointer;
-      gap: 10px;
+      gap: 12px;
     }
 
     .dict-item:active {
-      border-color: var(--primary);
-      background: rgba(59, 130, 246, 0.12);
+      background: var(--primary-soft);
     }
 
     input.form-input, select.form-input {
       width: 100%;
+      min-height: 48px;
       background: var(--bg);
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
       color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 12px;
+      border-radius: var(--r-md);
       font-size: 16px;
+      font-weight: 500;
       outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-  
-    /* Category Filter Chips */
+
+    input.form-input::placeholder { color: var(--text-off); }
+
+    input.form-input:focus, select.form-input:focus {
+      border-color: var(--text);
+      background: var(--card);
+    }
+
+    label { display: block; margin-bottom: 6px; }
+
+    /* Category Filter Chips (pill) */
     .filter-chips-row {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       overflow-x: auto;
-      padding: 4px 2px 10px;
+      padding: 4px 0 12px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -1113,38 +1176,37 @@
 
     .filter-chip {
       flex-shrink: 0;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--bg);
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      background: var(--card);
       border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 700;
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
     }
     .filter-chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+      background: var(--text);
+      border-color: var(--text);
+      color: #FFFFFF;
+      font-weight: 600;
     }
 
-    /* Catalog Picker Item in Bottom Sheet */
+    /* Catalog Picker Item */
     .catalog-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: var(--r-md);
+      padding: 12px;
       margin-bottom: 8px;
-      gap: 10px;
+      gap: 12px;
     }
     .catalog-item:active {
-      border-color: var(--primary);
-      background: rgba(59, 130, 246, 0.12);
+      background: var(--primary-soft);
     }
     .catalog-info {
       display: flex;
@@ -1155,12 +1217,12 @@
       min-width: 0;
     }
     .catalog-thumb {
-      width: 52px;
-      height: 52px;
-      border-radius: 10px;
-      background: #fff;
+      width: 56px;
+      height: 56px;
+      border-radius: var(--r-sm);
+      background: #FFFFFF;
       object-fit: contain;
-      border: 1px solid var(--primary);
+      border: 1px solid var(--border);
       flex-shrink: 0;
     }
     .catalog-meta {
@@ -1170,17 +1232,17 @@
       overflow: hidden;
     }
     .catalog-tag {
-      font-size: 0.72rem;
-      color: #6ee7b7;
-      font-weight: 700;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .catalog-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1222,14 +1284,14 @@
       <!-- Sticky Rest Timer -->
       <div class="timer-banner">
         <div class="timer-left">
-          <span style="font-size:0.75rem; color:#cbd5e1;">⏱️ 휴식</span>
+          <span class="timer-label">⏱️ 휴식</span>
           <span class="timer-time" id="timerDisplay">01:30</span>
         </div>
         <div class="timer-btns">
           <button class="t-chip" onclick="startTimer(60)">60초</button>
           <button class="t-chip" onclick="startTimer(90)">90초</button>
           <button class="t-chip" onclick="startTimer(120)">2분</button>
-          <button class="t-chip" style="color:#fca5a5;" onclick="stopTimer()">정지</button>
+          <button class="t-chip t-stop" onclick="stopTimer()">정지</button>
         </div>
       </div>
     </div>
@@ -1241,8 +1303,8 @@
         <!-- Custom Fit Profile Banner -->
         <div class="fit-banner">
           <div>
-            <div style="font-size:0.73rem; color:#6ee7b7; font-weight:700;">🎯 내 체격 맞춤 중량 + 📴 오프라인 모션 내장</div>
-            <div style="font-size:0.82rem; font-weight:700; color:#fff; margin-top:2px;" id="fitBannerText">
+            <div style="font-size:14px; color:var(--success); font-weight:600;">🎯 내 체격 맞춤 중량 + 📴 오프라인 모션 내장</div>
+            <div style="font-size:14px; font-weight:600; color:var(--text); margin-top:2px;" id="fitBannerText">
               남성 표준(71kg) · 초보(1~3개월) · 푸쉬업 10~20회
             </div>
           </div>
@@ -1252,7 +1314,7 @@
         <!-- Weekly Stamp Card -->
         <div class="card" style="padding:12px 14px;">
           <div class="card-head" style="margin-bottom:8px;">
-            <span style="font-size:0.85rem; font-weight:700;">🗓️ 이번 주 출석 (요일 터치로 이동)</span>
+            <span style="font-size:15px; font-weight:600;">🗓️ 이번 주 출석 (요일 터치로 이동)</span>
             <span class="badge badge-green" id="weeklyBadge">0 / 4회 달성</span>
           </div>
           <div class="week-strip" id="weekStrip"></div>
@@ -1260,8 +1322,8 @@
 
         <!-- Today's Workout Log Header -->
         <div class="card" style="padding:12px 14px;">
-          <div style="font-size:0.85rem; font-weight:700; margin-bottom:4px;">📝 이 날 한 운동 기록</div>
-          <div style="font-size:0.74rem; color:var(--text-muted);">
+          <div style="font-size:15px; font-weight:600; margin-bottom:4px;">📝 이 날 한 운동 기록</div>
+          <div style="font-size:14px; color:var(--text-muted);">
             💡 아래 <b>[운동 라이브러리]</b>에서 한 운동을 담고, 끝낸 세트를 체크하면 기록됩니다.
           </div>
           <!-- Segmented View Toggle (List vs Focus Player Mode) -->
@@ -1276,14 +1338,14 @@
 
         <!-- Add Exercise Actions -->
         <div class="card" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
-          <button class="btn btn-accent" style="width:100%; padding:14px; font-size:0.92rem; font-weight:800; box-shadow:0 6px 16px rgba(16,185,129,0.35);" onclick="openAddExerciseModal()">
+          <button class="btn btn-accent" style="width:100%; padding:14px; font-size:15px; font-weight:600;" onclick="openAddExerciseModal()">
             + 🏋️ 운동 라이브러리에서 종목 추가하기
           </button>
           <div style="display:flex; gap:8px;">
-            <input type="text" id="newExInput" class="form-input" placeholder="원하는 종목명 직접 입력 (예: 케이블 크로스오버)" style="flex:1; font-size:0.85rem;" />
+            <input type="text" id="newExInput" class="form-input" placeholder="원하는 종목명 직접 입력 (예: 케이블 크로스오버)" style="flex:1; font-size:15px;" />
             <button class="btn btn-ghost" onclick="addCustomExercise()">+ 직접 추가</button>
           </div>
-          <div style="font-size:0.73rem; color:var(--text-muted); text-align:center;">
+          <div style="font-size:14px; color:var(--text-muted); text-align:center;">
             💡 운동 카드의 <b>[▲] [▼]</b>로 순서 변경, <b>[✕]</b>로 언제든 기록에서 뺄 수 있습니다.
           </div>
         </div>
@@ -1291,7 +1353,7 @@
         <!-- Workout History Log -->
         <div class="card" style="padding:12px 14px;">
           <div class="card-head" style="margin-bottom:6px;">
-            <span style="font-size:0.85rem; font-weight:700;">📒 최근 운동 기록 (날짜 터치로 이동)</span>
+            <span style="font-size:15px; font-weight:600;">📒 최근 운동 기록 (날짜 터치로 이동)</span>
           </div>
           <div id="workoutLogList"></div>
         </div>
@@ -1312,17 +1374,17 @@
                 <circle class="ring-progress" id="protRingCircle" cx="55" cy="55" r="34" stroke="#10b981" stroke-width="8" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
               </svg>
               <div class="ring-center-label">
-                <span style="font-size:0.65rem; color:var(--text-muted); font-weight:700;">달성률</span>
-                <strong id="kcalRingPct" style="font-size:1rem; font-weight:800; color:#fff;">0%</strong>
+                <span style="font-size:12px; color:var(--text-muted); font-weight:600;">달성률</span>
+                <strong id="kcalRingPct" style="font-size:16px; font-weight:600; color:var(--text);">0%</strong>
               </div>
             </div>
             <div style="flex:1;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">🔥 섭취 칼로리 / 목표</span>
+                <span style="font-size:14px; color:var(--text-muted); font-weight:600;">🔥 섭취 칼로리 / 목표</span>
                 <span class="badge" id="remainKcalBadge">2330 kcal 남음</span>
               </div>
-              <div class="kcal-big"><span id="eatenKcal">0</span> <span style="font-size:0.88rem; font-weight:600; color:var(--text-muted);">/ <span id="targetKcal">2330</span> kcal</span></div>
-              <div style="font-size:0.73rem; color:#94a3b8; margin-top:6px; display:flex; gap:10px;">
+              <div class="kcal-big"><span id="eatenKcal">0</span> <span style="font-size:15px; font-weight:600; color:var(--text-muted);">/ <span id="targetKcal">2330</span> kcal</span></div>
+              <div style="font-size:14px; color:var(--text-muted); margin-top:6px; display:flex; gap:10px;">
                 <span>🔵 외곽 링: 칼로리</span>
                 <span>🟢 안쪽 링: 단백질</span>
               </div>
@@ -1332,25 +1394,25 @@
           <div class="macro-grid">
             <div class="macro-box">
               <div class="m-head"><span style="color:var(--carb);">탄수화물</span><span id="carbPct">0%</span></div>
-              <div class="m-val"><span id="eatenCarb">0</span><span style="font-size:0.75rem; color:var(--text-muted);">/<span id="targetCarb">267</span>g</span></div>
+              <div class="m-val"><span id="eatenCarb">0</span><span style="font-size:14px; color:var(--text-muted);">/<span id="targetCarb">267</span>g</span></div>
               <div class="bar-bg"><div class="bar-fill" id="carbBar" style="width:0%; background:var(--carb);"></div></div>
             </div>
             <div class="macro-box">
               <div class="m-head"><span style="color:var(--protein);">단백질</span><span id="protPct">0%</span></div>
-              <div class="m-val"><span id="eatenProt">0</span><span style="font-size:0.75rem; color:var(--text-muted);">/<span id="targetProt">142</span>g</span></div>
+              <div class="m-val"><span id="eatenProt">0</span><span style="font-size:14px; color:var(--text-muted);">/<span id="targetProt">142</span>g</span></div>
               <div class="bar-bg"><div class="bar-fill" id="protBar" style="width:0%; background:var(--protein);"></div></div>
             </div>
             <div class="macro-box">
               <div class="m-head"><span style="color:var(--fat);">지방</span><span id="fatPct">0%</span></div>
-              <div class="m-val"><span id="eatenFat">0</span><span style="font-size:0.75rem; color:var(--text-muted);">/<span id="targetFat">65</span>g</span></div>
+              <div class="m-val"><span id="eatenFat">0</span><span style="font-size:14px; color:var(--text-muted);">/<span id="targetFat">65</span>g</span></div>
               <div class="bar-bg"><div class="bar-fill" id="fatBar" style="width:0%; background:var(--fat);"></div></div>
             </div>
           </div>
 
           <div style="padding-top:10px; border-top:1px solid var(--border);">
-            <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
+            <div style="display:flex; justify-content:space-between; font-size:14px;">
               <span>💧 수분 섭취 (컵 터치당 250ml)</span>
-              <strong id="waterLabel" style="color:#7dd3fc;">0.00 / 2.00 L</strong>
+              <strong id="waterLabel" style="color:var(--primary);">0.00 / 2.00 L</strong>
             </div>
             <div class="water-row" id="waterRow"></div>
           </div>
@@ -1359,7 +1421,7 @@
         <div class="card">
           <div class="card-head">
             <span class="card-title">⚡ 원터치 식단 추가</span>
-            <select id="mealTypeSelect" class="form-input" style="width:auto; padding:5px 10px; font-size:0.82rem;">
+            <select id="mealTypeSelect" class="form-input" style="width:auto; padding:5px 10px; font-size:14px;">
               <option value="아침">🌅 아침</option>
               <option value="점심">☀️ 점심</option>
               <option value="운동전후">⚡ 운동전후</option>
@@ -1371,7 +1433,7 @@
           <div class="food-grid" id="quickFoodGrid"></div>
 
           <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
-            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;">직접 입력 추가</div>
+            <div style="font-size:14px; color:var(--text-muted); margin-bottom:6px;">직접 입력 추가</div>
             <div style="display:grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap:6px; margin-bottom:8px;">
               <input type="text" id="cFoodName" class="form-input" placeholder="음식명" />
               <input type="number" id="cCarb" class="form-input" placeholder="탄(g)" />
@@ -1399,8 +1461,8 @@
           <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin:10px 0;">
             <button class="btn btn-ghost" onclick="stepWeight(-0.1)">-0.1</button>
             <div style="display:flex; align-items:baseline; gap:4px;">
-              <input type="number" step="0.1" id="weightInput" class="form-input" style="width:110px; text-align:center; font-size:1.4rem; font-weight:800;" onchange="saveWeight()" />
-              <span style="font-weight:700; color:var(--text-muted);">kg</span>
+              <input type="number" step="0.1" id="weightInput" class="form-input" style="width:110px; text-align:center; font-size:24px; font-weight:600;" onchange="saveWeight()" />
+              <span style="font-weight:600; color:var(--text-muted);">kg</span>
             </div>
             <button class="btn btn-ghost" onclick="stepWeight(0.1)">+0.1</button>
           </div>
@@ -1412,16 +1474,16 @@
           </div>
           <div class="macro-grid">
             <div class="macro-box" style="text-align:center;">
-              <div style="font-size:0.75rem; color:var(--text-muted);">완료 세트</div>
-              <div style="font-size:1.25rem; font-weight:800; color:#60a5fa; margin-top:4px;" id="statSets">0세트</div>
+              <div style="font-size:14px; color:var(--text-muted);">완료 세트</div>
+              <div style="font-size:20px; font-weight:600; color:var(--text); margin-top:4px;" id="statSets">0세트</div>
             </div>
             <div class="macro-box" style="text-align:center;">
-              <div style="font-size:0.75rem; color:var(--text-muted);">총 볼륨(무게×횟수)</div>
-              <div style="font-size:1.25rem; font-weight:800; color:#10b981; margin-top:4px;" id="statVolume">0 kg</div>
+              <div style="font-size:14px; color:var(--text-muted);">총 볼륨(무게×횟수)</div>
+              <div style="font-size:20px; font-weight:600; color:var(--text); margin-top:4px;" id="statVolume">0 kg</div>
             </div>
             <div class="macro-box" style="text-align:center;">
-              <div style="font-size:0.75rem; color:var(--text-muted);">단백질 달성</div>
-              <div style="font-size:1.25rem; font-weight:800; color:#f59e0b; margin-top:4px;" id="statProtPct">0%</div>
+              <div style="font-size:14px; color:var(--text-muted);">단백질 달성</div>
+              <div style="font-size:20px; font-weight:600; color:var(--text); margin-top:4px;" id="statProtPct">0%</div>
             </div>
           </div>
         </div>
@@ -1437,7 +1499,7 @@
           <div class="card-head">
             <span class="card-title">💾 데이터 백업 및 복원</span>
           </div>
-          <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">기기를 바꾸거나 브라우저 캐시를 지우기 전에 백업 파일로 저장해 두세요.</p>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:12px;">기기를 바꾸거나 브라우저 캐시를 지우기 전에 백업 파일로 저장해 두세요.</p>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <button class="btn btn-ghost" onclick="exportData()">💾 백업 저장</button>
             <label class="btn btn-ghost" style="cursor:pointer;">
@@ -1454,7 +1516,7 @@
             <span class="card-title">🎬 오프라인 운동 모션 & 기구 백과사전 (92종)</span>
             <span class="badge badge-green">데이터 0MB</span>
           </div>
-          <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:8px;">
             모든 운동이 <b>1종목씩 개별 분리</b>되어 있습니다. 자세를 보거나 <b>[+ 오늘 루틴에 추가]</b>를 눌러 즉시 루틴에 담으세요!
           </p>
           <!-- Category Filter Chips for Guide -->
@@ -1471,8 +1533,8 @@
         </div>
 
         <div class="card">
-          <div class="card-title" style="margin-bottom:10px; color:#10b981;">📈 무게(kg) 올리는 타이밍 (점진적 과부하)</div>
-          <div style="font-size:0.85rem; color:#cbd5e1; display:flex; flex-direction:column; gap:8px;">
+          <div class="card-title" style="margin-bottom:12px;">📈 무게(kg) 올리는 타이밍 (점진적 과부하)</div>
+          <div style="font-size:15px; color:var(--text-sub); display:flex; flex-direction:column; gap:8px;">
             <div>• <strong>1세트 (워밍업 15회):</strong> 본세트 무게의 약 75%로 관절과 타겟 근육을 깨우는 세트입니다.</div>
             <div>• <strong>2~3세트 (본세트 12회):</strong> 11~12번째에 약간 힘겹게 올라가는 무게가 내 적정 중량입니다.</div>
             <div>• <strong>4세트 (탑세트 10~12회):</strong> 마지막 4세트에서도 12회를 거뜬히 성공했다면, <strong>다음 운동 날엔 무게를 +2.5kg~5kg 올려주세요!</strong></div>
@@ -1490,28 +1552,28 @@
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
             <div>
-              <label style="font-size:0.75rem; color:var(--text-muted);">성별</label>
+              <label style="font-size:14px; color:var(--text-muted);">성별</label>
               <select id="profGender" class="form-input" onchange="calcProfilePreview()">
                 <option value="male" selected>남성</option>
                 <option value="female">여성</option>
               </select>
             </div>
             <div>
-              <label style="font-size:0.75rem; color:var(--text-muted);">나이 (만)</label>
+              <label style="font-size:14px; color:var(--text-muted);">나이 (만)</label>
               <input type="number" id="profAge" class="form-input" value="27" oninput="calcProfilePreview()" />
             </div>
             <div>
-              <label style="font-size:0.75rem; color:var(--text-muted);">키 (cm)</label>
+              <label style="font-size:14px; color:var(--text-muted);">키 (cm)</label>
               <input type="number" id="profHeight" class="form-input" value="174" oninput="calcProfilePreview()" />
             </div>
             <div>
-              <label style="font-size:0.75rem; color:var(--text-muted);">몸무게 (kg)</label>
+              <label style="font-size:14px; color:var(--text-muted);">몸무게 (kg)</label>
               <input type="number" step="0.1" id="profWeight" class="form-input" value="71" oninput="calcProfilePreview()" />
             </div>
           </div>
 
           <div style="margin-bottom:12px;">
-            <label style="font-size:0.75rem; color:var(--text-muted);">🏋️ 헬스 및 운동 경험 수준</label>
+            <label style="font-size:14px; color:var(--text-muted);">🏋️ 헬스 및 운동 경험 수준</label>
             <select id="profExp" class="form-input" onchange="calcProfilePreview()">
               <option value="novice">완전 입문 (헬스장 기구 처음 사용)</option>
               <option value="beginner" selected>초보 (1~3개월 헬스장 또는 홈트/맨몸운동 경험)</option>
@@ -1521,7 +1583,7 @@
           </div>
 
           <div style="margin-bottom:12px;">
-            <label style="font-size:0.75rem; color:var(--text-muted);">💪 기초 근력 (팔굽혀펴기 정자세 기준)</label>
+            <label style="font-size:14px; color:var(--text-muted);">💪 기초 근력 (팔굽혀펴기 정자세 기준)</label>
             <select id="profPushup" class="form-input" onchange="calcProfilePreview()">
               <option value="low">5~10회 이하 (기초 근력 약한 편)</option>
               <option value="mid" selected>10~20회 가능 (보통 표준 근력)</option>
@@ -1530,7 +1592,7 @@
           </div>
 
           <div style="margin-bottom:14px;">
-            <label style="font-size:0.75rem; color:var(--text-muted);">🥗 식단 목표 설정</label>
+            <label style="font-size:14px; color:var(--text-muted);">🥗 식단 목표 설정</label>
             <select id="profGoal" class="form-input" onchange="calcProfilePreview()">
               <option value="lean" selected>🔥 린매스업 (유지 -250kcal / 고단백)</option>
               <option value="recomp">⚖️ 체중유지 바디리컴포지션 (유지칼로리)</option>
@@ -1539,16 +1601,16 @@
             </select>
           </div>
 
-          <div style="background:var(--bg); border:1px solid var(--primary); border-radius:12px; padding:12px; margin-bottom:14px;">
+          <div style="background:var(--bg); border-radius:12px; padding:16px; margin-bottom:14px;">
             <div style="text-align:center; padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:10px;">
-              <div style="font-size:0.75rem; color:#93c5fd;">🎯 일일 목표 칼로리 (유지: <span id="prevTdee">2580</span> kcal)</div>
-              <div style="font-size:1.3rem; font-weight:800; margin:2px 0;" id="prevKcal">2330 kcal</div>
-              <div style="font-size:0.8rem; color:#cbd5e1;" id="prevMacros">탄 267g · 단 142g · 지 65g</div>
+              <div style="font-size:14px; color:var(--primary);">🎯 일일 목표 칼로리 (유지: <span id="prevTdee">2580</span> kcal)</div>
+              <div style="font-size:20px; font-weight:600; margin:2px 0;" id="prevKcal">2330 kcal</div>
+              <div style="font-size:14px; color:var(--text-sub);" id="prevMacros">탄 267g · 단 142g · 지 65g</div>
             </div>
-            <div style="font-size:0.78rem; color:#6ee7b7; font-weight:700; margin-bottom:6px; text-align:center;">
+            <div style="font-size:14px; color:var(--success); font-weight:600; margin-bottom:6px; text-align:center;">
               🏋️ 내 체격·경험 비례 대표 종목 본세트 권장 중량
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.78rem; color:#e2e8f0;" id="prevWeightSummary"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:14px; color:var(--text-sub);" id="prevWeightSummary"></div>
           </div>
 
           <button class="btn btn-accent" style="width:100%; padding:13px;" onclick="saveProfileAndRecalcWorkouts()">
@@ -1598,7 +1660,7 @@
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
         <div>
           <span class="badge" id="egTargetBadge" style="margin-bottom:4px; display:inline-block;">타겟 부위</span>
-          <h3 id="egTitle" style="font-size:1.05rem; font-weight:800; color:#fff;">운동 이름</h3>
+          <h3 id="egTitle" style="font-size:18px; font-weight:600; color:var(--text);">운동 이름</h3>
         </div>
         <button class="btn btn-sm btn-ghost" onclick="closeExerciseModal()">✕ 닫기</button>
       </div>
@@ -1613,18 +1675,18 @@
       </div>
 
       <div class="guide-step-box">
-        <h4 style="color:#38bdf8;">🪑 1. 기구 세팅 & 시작 자세</h4>
-        <div id="egSetup" style="color:#cbd5e1; line-height:1.5;"></div>
+        <h4>🪑 1. 기구 세팅 & 시작 자세</h4>
+        <div id="egSetup" style="color:var(--text-sub); line-height:1.5;"></div>
       </div>
 
       <div class="guide-step-box">
-        <h4 style="color:#10b981;">🔄 2. 동작 순서 (따라하기)</h4>
+        <h4>🔄 2. 동작 순서 (따라하기)</h4>
         <ol id="egSteps"></ol>
       </div>
 
       <div class="guide-step-box" style="margin-bottom:0;">
-        <h4 style="color:#f59e0b;">💨 3. 호흡법 & ⚠️ 초보자 주의사항</h4>
-        <div id="egBreathing" style="color:#fde68a; font-weight:700; margin-bottom:6px;"></div>
+        <h4>💨 3. 호흡법 & ⚠️ 초보자 주의사항</h4>
+        <div id="egBreathing" style="color:var(--fat); font-weight:600; margin-bottom:6px;"></div>
         <ul id="egMistakes"></ul>
       </div>
     </div>
@@ -1637,15 +1699,15 @@
         <div class="sheet-handle"></div>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <strong style="font-size:1.05rem;">📱 휴대폰에서 데이터 없이 쓰는 법</strong>
+        <strong style="font-size:18px;">📱 휴대폰에서 데이터 없이 쓰는 법</strong>
         <button class="btn btn-sm btn-ghost" onclick="closeInstallModal()">닫기</button>
       </div>
 
-      <div style="background:var(--bg); border:1px solid var(--primary); border-radius:14px; padding:14px; text-align:center; margin-bottom:12px;">
-        <div style="font-size:0.84rem; font-weight:800; color:#93c5fd; margin-bottom:4px;">📷 폰 카메라로 스캔 (LTE/5G/Wi-Fi 어디서나 접속)</div>
-        <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;">공유기 제한 없는 전용 클라우드 주소입니다. 앱 실행 시 자동 업데이트됩니다!</div>
+      <div style="background:var(--bg); border-radius:12px; padding:16px; text-align:center; margin-bottom:12px;">
+        <div style="font-size:14px; font-weight:600; color:var(--primary); margin-bottom:4px;">📷 폰 카메라로 스캔 (LTE/5G/Wi-Fi 어디서나 접속)</div>
+        <div style="font-size:14px; color:var(--text-muted); margin-bottom:10px;">공유기 제한 없는 전용 클라우드 주소입니다. 앱 실행 시 자동 업데이트됩니다!</div>
         <img id="qrImg" alt="QR Code" style="width:165px; height:165px; border-radius:12px; background:#fff; padding:8px;" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://chldlrtjr.github.io/lean-mass-mate/" />
-        <div style="font-size:0.8rem; font-weight:800; color:#6ee7b7; margin-top:8px;" id="qrUrlText">https://chldlrtjr.github.io/lean-mass-mate/</div>
+        <div style="font-size:14px; font-weight:600; color:var(--success); margin-top:8px;" id="qrUrlText">https://chldlrtjr.github.io/lean-mass-mate/</div>
         <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
           <a href="./린매스업_메이트.apk" download="린매스업_메이트.apk" class="btn btn-accent" style="width:100%; padding:12px;">
             📦 안드로이드 APK 설치파일 다운로드 (.apk)
@@ -1656,10 +1718,10 @@
         </div>
       </div>
 
-      <div style="font-size:0.8rem; color:#cbd5e1; display:flex; flex-direction:column; gap:8px;">
+      <div style="font-size:14px; color:var(--text-sub); display:flex; flex-direction:column; gap:8px;">
         <div style="background:var(--bg); padding:10px 12px; border-radius:10px; border:1px solid var(--border);">
-          <strong style="color:#10b981;">🔄 자동 업데이트 + 헬스장 오프라인 100% 지원</strong>
-          <div style="margin-top:4px; font-size:0.76rem; color:var(--text-muted);">
+          <strong style="color:var(--success);">🔄 자동 업데이트 + 헬스장 오프라인 100% 지원</strong>
+          <div style="margin-top:4px; font-size:14px; color:var(--text-muted);">
             한 번 APK나 앱으로 설치해 두면, 앞으로 PC에서 기능을 수정할 때마다 <b>앱을 다시 깔 필요 없이 켤 때 자동으로 최신 버전으로 업데이트</b>됩니다. 모든 운동 모션(GIF 29종)은 내부에 저장되어 데이터 없이 작동합니다.
           </div>
         </div>
@@ -4534,7 +4596,7 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div style="text-align:center; padding:24px 10px; color:var(--text-muted); font-size:0.85rem;">검색 결과가 없습니다.<br>원하는 이름으로 직접 입력해 추가할 수 있습니다.</div>`;
+        container.innerHTML = `<div style="text-align:center; padding:24px 10px; color:var(--text-muted); font-size:15px;">검색 결과가 없습니다.<br>원하는 이름으로 직접 입력해 추가할 수 있습니다.</div>`;
         return;
       }
 
@@ -4553,7 +4615,7 @@
           </div>
           <div class="catalog-actions">
             <button class="btn btn-sm btn-ghost" style="padding:6px 9px;" onclick="openExerciseGuide('${item.match[0]}')">자세</button>
-            <button class="btn btn-sm btn-accent" style="padding:6px 10px; font-weight:800;" onclick="addExerciseFromCatalog('${safeTitle}')">+ 담기</button>
+            <button class="btn btn-sm btn-accent" style="padding:6px 10px; font-weight:600;" onclick="addExerciseFromCatalog('${safeTitle}')">+ 담기</button>
           </div>
         `;
         container.appendChild(div);
@@ -4584,7 +4646,7 @@
           </div>
           <div class="catalog-actions">
             <button class="btn btn-sm btn-ghost" style="padding:6px 9px;" onclick="openExerciseGuide('${item.match[0]}')">🔍 자세</button>
-            <button class="btn btn-sm btn-accent" style="padding:6px 10px; font-weight:800;" onclick="addExerciseFromCatalog('${safeTitle}')">+ 루틴 추가</button>
+            <button class="btn btn-sm btn-accent" style="padding:6px 10px; font-weight:600;" onclick="addExerciseFromCatalog('${safeTitle}')">+ 루틴 추가</button>
           </div>
         `;
         container.appendChild(div);
@@ -5012,7 +5074,7 @@ const QUICK_FOODS = [
         .filter(dStr => (appState.days[dStr].exercises || []).some(ex => ex.sets.some(s => s.done)))
         .sort().reverse().slice(0, 30);
       if (dates.length === 0) {
-        el.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:0.8rem; padding:12px 0;">세트를 체크하면 여기에 날짜별로 쌓입니다.</div>`;
+        el.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:14px; padding:12px 0;">세트를 체크하면 여기에 날짜별로 쌓입니다.</div>`;
         return;
       }
       const daysKo = ["일", "월", "화", "수", "목", "금", "토"];
@@ -5028,8 +5090,8 @@ const QUICK_FOODS = [
             return `<div>• ${name} <span style="color:var(--text-muted);">${done.length}세트${topKg ? ` · 최고 ${topKg}kg` : ""}</span></div>`;
           }).join("");
         const row = document.createElement("div");
-        row.style = `padding:8px 10px; border-bottom:1px solid var(--border); font-size:0.8rem; cursor:pointer; ${dStr === selectedDate ? "background:rgba(59,130,246,0.12); border-radius:8px;" : ""}`;
-        row.innerHTML = `<div style="font-weight:800; margin-bottom:3px;">${m}/${d} (${daysKo[new Date(y, m - 1, d).getDay()]})</div>${items}`;
+        row.style = `padding:8px 10px; border-bottom:1px solid var(--border); font-size:14px; cursor:pointer; ${dStr === selectedDate ? "background:var(--primary-soft); border-radius:8px;" : ""}`;
+        row.innerHTML = `<div style="font-weight:600; margin-bottom:3px;">${m}/${d} (${daysKo[new Date(y, m - 1, d).getDay()]})</div>${items}`;
         row.onclick = () => {
           selectedDate = dStr;
           document.getElementById("currentDateInput").value = selectedDate;
@@ -5065,7 +5127,7 @@ const QUICK_FOODS = [
         navBar.innerHTML = `
           <button class="btn btn-sm btn-ghost" onclick="stepFocusExercise(-1)" ${focusExIdx === 0 ? "disabled style='opacity:0.4'" : ""}>◀ 이전 종목</button>
           <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
-            <span style="font-size:0.75rem; font-weight:800; color:#93c5fd;">집중 플레이어 (${focusExIdx + 1} / ${day.exercises.length})</span>
+            <span style="font-size:14px; font-weight:600; color:var(--primary);">집중 플레이어 (${focusExIdx + 1} / ${day.exercises.length})</span>
             <div class="focus-dots">${dotsHtml}</div>
           </div>
           <button class="btn btn-sm btn-ghost" onclick="stepFocusExercise(1)" ${focusExIdx === day.exercises.length - 1 ? "disabled style='opacity:0.4'" : ""}>다음 종목 ▶</button>
@@ -5139,13 +5201,13 @@ const QUICK_FOODS = [
                   ${exIdx + 1}. ${ex.name}
                 </div>
                 <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
-                  <button class="btn btn-sm btn-ghost" style="padding:2px 7px; font-size:0.75rem;" onclick="moveExercise(${exIdx}, -1)" ${exIdx === 0 ? "disabled style='opacity:0.3; pointer-events:none;'" : ""} title="위로 이동">▲</button>
-                  <button class="btn btn-sm btn-ghost" style="padding:2px 7px; font-size:0.75rem;" onclick="moveExercise(${exIdx}, 1)" ${exIdx === day.exercises.length - 1 ? "disabled style='opacity:0.3; pointer-events:none;'" : ""} title="아래로 이동">▼</button>
-                  <button class="btn btn-sm btn-danger" style="padding:2px 7px; font-size:0.75rem;" onclick="deleteExercise(${exIdx})" title="종목 삭제">✕</button>
+                  <button class="btn btn-sm btn-ghost" style="padding:2px 7px; font-size:14px;" onclick="moveExercise(${exIdx}, -1)" ${exIdx === 0 ? "disabled style='opacity:0.3; pointer-events:none;'" : ""} title="위로 이동">▲</button>
+                  <button class="btn btn-sm btn-ghost" style="padding:2px 7px; font-size:14px;" onclick="moveExercise(${exIdx}, 1)" ${exIdx === day.exercises.length - 1 ? "disabled style='opacity:0.3; pointer-events:none;'" : ""} title="아래로 이동">▼</button>
+                  <button class="btn btn-sm btn-danger" style="padding:2px 7px; font-size:14px;" onclick="deleteExercise(${exIdx})" title="종목 삭제">✕</button>
                 </div>
               </div>
               <div class="ex-tip" onclick="openExerciseGuide('${safeName}')" style="cursor:pointer;">
-                💡 ${ex.tip || "자세 가이드를 확인하세요"} <span style="color:#60a5fa; font-weight:700;">[자세 바텀시트 ›]</span>
+                💡 ${ex.tip || "자세 가이드를 확인하세요"} <span style="color:var(--primary); font-weight:600;">[자세 바텀시트 ›]</span>
               </div>
             </div>
           </div>
@@ -5283,7 +5345,7 @@ const QUICK_FOODS = [
             <div class="f-name">${f.emoji} ${f.name}</div>
             <div class="f-meta">단 ${f.protein}g · 탄 ${f.carb}g · ${kcal}kcal</div>
           </div>
-          <span style="color:var(--primary); font-weight:800; font-size:1.1rem;">+</span>
+          <span style="color:var(--primary); font-weight:600; font-size:18px;">+</span>
         `;
         btn.onclick = () => addFood(f.name, f.carb, f.protein, f.fat);
         grid.appendChild(btn);
@@ -5392,17 +5454,17 @@ const QUICK_FOODS = [
       const logEl = document.getElementById("foodLogContainer");
       logEl.innerHTML = "";
       if (day.foods.length === 0) {
-        logEl.innerHTML = `<div style="text-align:center; padding:16px; color:var(--text-muted); font-size:0.84rem;">오늘 기록된 식단이 없습니다.</div>`;
+        logEl.innerHTML = `<div style="text-align:center; padding:16px; color:var(--text-muted); font-size:14px;">오늘 기록된 식단이 없습니다.</div>`;
         return;
       }
       day.foods.forEach(item => {
         const row = document.createElement("div");
-        row.style = "display:flex; justify-content:space-between; align-items:center; background:var(--bg); border:1px solid var(--border); padding:10px 12px; border-radius:10px; margin-bottom:8px;";
+        row.style = "display:flex; justify-content:space-between; align-items:center; background:var(--bg); padding:10px 12px; border-radius:10px; margin-bottom:8px;";
         row.innerHTML = `
           <div>
             <span class="badge" style="margin-right:6px;">${item.mealType}</span>
-            <strong style="font-size:0.88rem;">${item.name}</strong>
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">탄 ${item.carb}g · <b style="color:#6ee7b7;">단 ${item.protein}g</b> · 지 ${item.fat}g (${item.kcal}kcal)</div>
+            <strong style="font-size:15px;">${item.name}</strong>
+            <div style="font-size:14px; color:var(--text-muted); margin-top:2px;">탄 ${item.carb}g · <b style="color:var(--success);">단 ${item.protein}g</b> · 지 ${item.fat}g (${item.kcal}kcal)</div>
           </div>
           <button class="btn btn-sm btn-danger" onclick="deleteFood(${item.id})">✕</button>
         `;
@@ -5467,7 +5529,7 @@ const QUICK_FOODS = [
         const wText = obj && obj.weight ? `${obj.weight}kg` : "-";
 
         const row = document.createElement("div");
-        row.style = "display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-bottom:1px solid var(--border); font-size:0.82rem;";
+        row.style = "display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-bottom:1px solid var(--border); font-size:14px;";
         row.innerHTML = `
           <div><b>${dStr.slice(5)}</b> ${worked ? "✅운동" : "⚪휴식"}</div>
           <div style="color:var(--text-muted);">체중 <b>${wText}</b> · ${kcal}kcal (단 ${prot}g)</div>
@@ -5519,12 +5581,12 @@ const QUICK_FOODS = [
       const s = pRoutines.summary;
 
       document.getElementById("prevWeightSummary").innerHTML = `
-        <div style="background:var(--card); padding:6px 8px; border-radius:8px;">🦵 레그프레스: <b style="color:#60a5fa;">${s.legPress}</b></div>
-        <div style="background:var(--card); padding:6px 8px; border-radius:8px;">💪 체스트프레스: <b style="color:#60a5fa;">${s.chestPress}</b></div>
-        <div style="background:var(--card); padding:6px 8px; border-radius:8px;">🦅 랫풀다운: <b style="color:#60a5fa;">${s.latPulldown}</b></div>
-        <div style="background:var(--card); padding:6px 8px; border-radius:8px;">🥥 숄더프레스: <b style="color:#60a5fa;">${s.shoulderPress}</b></div>
-        <div style="background:var(--card); padding:6px 8px; border-radius:8px;">⚡ 데드리프트: <b style="color:#60a5fa;">${s.rdl}</b></div>
-        <div style="background:var(--card); padding:6px 8px; border-radius:8px;">↔️ 사레레: <b style="color:#60a5fa;">${s.latRaise}</b></div>
+        <div style="background:var(--card); padding:6px 8px; border-radius:8px;">🦵 레그프레스: <b style="color:var(--primary);">${s.legPress}</b></div>
+        <div style="background:var(--card); padding:6px 8px; border-radius:8px;">💪 체스트프레스: <b style="color:var(--primary);">${s.chestPress}</b></div>
+        <div style="background:var(--card); padding:6px 8px; border-radius:8px;">🦅 랫풀다운: <b style="color:var(--primary);">${s.latPulldown}</b></div>
+        <div style="background:var(--card); padding:6px 8px; border-radius:8px;">🥥 숄더프레스: <b style="color:var(--primary);">${s.shoulderPress}</b></div>
+        <div style="background:var(--card); padding:6px 8px; border-radius:8px;">⚡ 데드리프트: <b style="color:var(--primary);">${s.rdl}</b></div>
+        <div style="background:var(--card); padding:6px 8px; border-radius:8px;">↔️ 사레레: <b style="color:var(--primary);">${s.latRaise}</b></div>
       `;
 
       return tempProf;
@@ -5602,15 +5664,15 @@ const QUICK_FOODS = [
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <div>
-          <h3 style="font-size:1.05rem; font-weight:800; color:#fff;">🏋️ 운동 종목 라이브러리</h3>
-          <span style="font-size:0.75rem; color:var(--text-muted);">원하는 운동을 터치 한 번으로 오늘 루틴에 추가하세요</span>
+          <h3 style="font-size:18px; font-weight:600; color:var(--text);">🏋️ 운동 종목 라이브러리</h3>
+          <span style="font-size:14px; color:var(--text-muted);">원하는 운동을 터치 한 번으로 오늘 루틴에 추가하세요</span>
         </div>
         <button class="btn btn-sm btn-ghost" onclick="closeAddExerciseModal()">✕ 닫기</button>
       </div>
 
       <!-- Search and Category Filters -->
       <div style="margin-bottom:8px;">
-        <input type="text" id="libSearchInput" class="form-input" placeholder="🔍 운동명 또는 부위 검색 (예: 덤벨, 가슴, 스쿼트)" oninput="renderLibraryList()" style="font-size:0.85rem; padding:8px 12px; margin-bottom:8px;" />
+        <input type="text" id="libSearchInput" class="form-input" placeholder="🔍 운동명 또는 부위 검색 (예: 덤벨, 가슴, 스쿼트)" oninput="renderLibraryList()" style="font-size:15px; padding:8px 12px; margin-bottom:8px;" />
         <div class="filter-chips-row" id="libFilterRow">
           <button class="filter-chip active" data-cat="all" onclick="filterLibraryCategory('all', this)">전체 (92)</button>
           <button class="filter-chip" data-cat="chest" onclick="filterLibraryCategory('chest', this)">가슴 (15)</button>
