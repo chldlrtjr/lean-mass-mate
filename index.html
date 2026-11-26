@@ -1481,12 +1481,12 @@
           <!-- Category Filter Chips for Guide -->
           <div class="filter-chips-row" id="guideFilterRow">
             <button class="filter-chip active" data-cat="all" onclick="filterGuideCategory('all', this)">전체 (92)</button>
-            <button class="filter-chip" data-cat="chest" onclick="filterGuideCategory('chest', this)">가슴 (9)</button>
-            <button class="filter-chip" data-cat="back" onclick="filterGuideCategory('back', this)">등 (7)</button>
-            <button class="filter-chip" data-cat="shoulder" onclick="filterGuideCategory('shoulder', this)">어깨 (6)</button>
-            <button class="filter-chip" data-cat="leg" onclick="filterGuideCategory('leg', this)">하체 (12)</button>
-            <button class="filter-chip" data-cat="arm" onclick="filterGuideCategory('arm', this)">팔 (5)</button>
-            <button class="filter-chip" data-cat="core" onclick="filterGuideCategory('core', this)">코어/유산소 (5)</button>
+            <button class="filter-chip" data-cat="chest" onclick="filterGuideCategory('chest', this)">가슴 (15)</button>
+            <button class="filter-chip" data-cat="back" onclick="filterGuideCategory('back', this)">등 (14)</button>
+            <button class="filter-chip" data-cat="shoulder" onclick="filterGuideCategory('shoulder', this)">어깨 (11)</button>
+            <button class="filter-chip" data-cat="leg" onclick="filterGuideCategory('leg', this)">하체 (22)</button>
+            <button class="filter-chip" data-cat="arm" onclick="filterGuideCategory('arm', this)">팔 (15)</button>
+            <button class="filter-chip" data-cat="core" onclick="filterGuideCategory('core', this)">코어/유산소 (15)</button>
           </div>
           <div id="exerciseEncyclopediaList"></div>
         </div>
@@ -4404,6 +4404,14 @@
 
 
 
+    // chip/title counts come from EXERCISE_DB so they never go stale when exercises are added
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("#guideFilterRow .filter-chip, #libFilterRow .filter-chip").forEach(b => {
+        const n = b.dataset.cat === "all" ? EXERCISE_DB.length : EXERCISE_DB.filter(x => x.category === b.dataset.cat).length;
+        b.textContent = b.textContent.replace(/\(\d+\)/, `(${n})`);
+      });
+    });
+
     function findExerciseGuide(exName) {
       if (!exName) return EXERCISE_DB[0];
       const clean = exName.toLowerCase();
@@ -5620,12 +5628,12 @@ const QUICK_FOODS = [
         <input type="text" id="libSearchInput" class="form-input" placeholder="🔍 운동명 또는 부위 검색 (예: 덤벨, 가슴, 스쿼트)" oninput="renderLibraryList()" style="font-size:0.85rem; padding:8px 12px; margin-bottom:8px;" />
         <div class="filter-chips-row" id="libFilterRow">
           <button class="filter-chip active" data-cat="all" onclick="filterLibraryCategory('all', this)">전체 (92)</button>
-          <button class="filter-chip" data-cat="chest" onclick="filterLibraryCategory('chest', this)">가슴 (9)</button>
-          <button class="filter-chip" data-cat="back" onclick="filterLibraryCategory('back', this)">등 (7)</button>
-          <button class="filter-chip" data-cat="shoulder" onclick="filterLibraryCategory('shoulder', this)">어깨 (6)</button>
-          <button class="filter-chip" data-cat="leg" onclick="filterLibraryCategory('leg', this)">하체 (12)</button>
-          <button class="filter-chip" data-cat="arm" onclick="filterLibraryCategory('arm', this)">팔 (5)</button>
-          <button class="filter-chip" data-cat="core" onclick="filterLibraryCategory('core', this)">코어/유산소 (5)</button>
+          <button class="filter-chip" data-cat="chest" onclick="filterLibraryCategory('chest', this)">가슴 (15)</button>
+          <button class="filter-chip" data-cat="back" onclick="filterLibraryCategory('back', this)">등 (14)</button>
+          <button class="filter-chip" data-cat="shoulder" onclick="filterLibraryCategory('shoulder', this)">어깨 (11)</button>
+          <button class="filter-chip" data-cat="leg" onclick="filterLibraryCategory('leg', this)">하체 (22)</button>
+          <button class="filter-chip" data-cat="arm" onclick="filterLibraryCategory('arm', this)">팔 (15)</button>
+          <button class="filter-chip" data-cat="core" onclick="filterLibraryCategory('core', this)">코어/유산소 (15)</button>
         </div>
       </div>
 

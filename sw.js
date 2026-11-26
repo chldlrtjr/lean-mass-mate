@@ -1,4 +1,4 @@
-const CACHE_NAME = "lean-mass-app-v11";
+const CACHE_NAME = "lean-mass-app-v12";
 const ASSETS = [
   "./",
   "./index.html",
